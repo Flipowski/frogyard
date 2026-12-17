@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="Tuning" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://config/tuning.gd" id="1_tuning"]
+
+[resource]
+script = ExtResource("1_tuning")
+shrink_rate = 0.15
+radius_start = 0.45
+radius_max = 0.6
+radius_min = 0.08
+safe_gain = 0.045
+crack_loss = 0.13
+crack_bonus = 5
+crack_share_start = 0.15
+crack_share_end = 0.3
+guarantee_time = 1.0
+guarantee_min_forward = 0.05
+guarantee_attempts = 24
+difficulty_ramp_distance = 30.0
+row_gap_start = 0.17
+row_gap_end = 0.24
+row_jitter = 0.03
+leaves_per_row_min = 1
+leaves_per_row_max = 3
+leaf_radius_start = 0.075
+leaf_radius_end = 0.055
+leaf_margin = 0.03
+leaf_min_gap = 0.02
+leaf_place_attempts = 8
+generate_ahead = 2.2
+cull_behind = 1.5
+score_per_width = 10.0
+jump_duration = 0.3
+jump_arc_height = 0.08
+radius_warning_fraction = 0.3
+tap_padding = 0.02
+restart_delay = 0.4
+camera_frog_screen_fraction = 0.7
+camera_follow_speed = 6.0

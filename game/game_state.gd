@@ -22,6 +22,8 @@ var forward_distance: float = 0.0
 var bonus: int = 0
 var jump_count: int = 0
 var elapsed: float = 0.0
+## False until the first jump; with clock_starts_on_first_jump the radius waits for it.
+var has_started: bool = false
 var is_over: bool = false
 var end_cause: StringName = &""
 
@@ -44,6 +46,8 @@ func _init(p_tuning: Tuning, seed_value: int) -> void:
 
 func tick(dt: float) -> void:
 	if is_over or dt <= 0.0:
+		return
+	if not has_started and tuning.clock_starts_on_first_jump:
 		return
 	elapsed += dt
 	radius = RadiusRules.decay(radius, tuning.shrink_rate, dt)
@@ -86,6 +90,7 @@ func jump_to(leaf_id: int) -> bool:
 	_jump_from = frog_position
 	_jump_elapsed = 0.0
 	current_leaf = null
+	has_started = true
 	leaves = _without(leaves, from_leaf)
 	jumped.emit(from_leaf, _jump_target)
 	return true

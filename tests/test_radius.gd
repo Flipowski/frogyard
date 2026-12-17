@@ -74,7 +74,28 @@ func test_equilibrium_is_fixed_point_of_jump_cycle() -> void:
 	assert_almost_eq(r, expected, 1e-6)
 
 
+func test_clock_waits_for_first_jump_when_enabled() -> void:
+	tuning.clock_starts_on_first_jump = true
+	var state: GameState = GameState.new(tuning, 1)
+	state.tick(5.0)
+	assert_eq(state.radius, tuning.radius_start)
+	assert_false(state.has_started)
+	var target: LeafData = _first_reachable(state, false)
+	assert_true(state.jump_to(target.id))
+	assert_true(state.has_started)
+	state.tick(FRAME)
+	assert_lt(state.radius, tuning.radius_start)
+
+
+func test_clock_runs_from_the_start_when_disabled() -> void:
+	tuning.clock_starts_on_first_jump = false
+	var state: GameState = GameState.new(tuning, 1)
+	state.tick(1.0)
+	assert_almost_eq(state.radius, RadiusRules.decay(tuning.radius_start, tuning.shrink_rate, 1.0), EPSILON)
+
+
 func test_game_ends_when_radius_runs_out() -> void:
+	tuning.clock_starts_on_first_jump = false
 	var state: GameState = GameState.new(tuning, 1)
 	var expected_time: float = log(tuning.radius_start / tuning.radius_min) / tuning.shrink_rate
 	while not state.is_over and state.elapsed < expected_time + 1.0:
@@ -85,6 +106,7 @@ func test_game_ends_when_radius_runs_out() -> void:
 
 
 func test_radius_freezes_after_game_over() -> void:
+	tuning.clock_starts_on_first_jump = false
 	var state: GameState = GameState.new(tuning, 1)
 	while not state.is_over:
 		state.tick(FRAME)

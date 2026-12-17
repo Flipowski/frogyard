@@ -60,6 +60,9 @@ extends Resource
 @export var score_per_width: float = 10.0
 
 @export_group("Feel")
+## The radius only starts shrinking after the first jump of a run,
+## so a player can read the screen first.
+@export var clock_starts_on_first_jump: bool = true
 @export var jump_duration: float = 0.3
 ## Peak height of the jump arc (visual only).
 @export var jump_arc_height: float = 0.08

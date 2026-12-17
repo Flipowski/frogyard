@@ -30,6 +30,7 @@ leaf_place_attempts = 8
 generate_ahead = 2.2
 cull_behind = 1.5
 score_per_width = 10.0
+clock_starts_on_first_jump = true
 jump_duration = 0.3
 jump_arc_height = 0.08
 radius_warning_fraction = 0.3

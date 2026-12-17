@@ -1,0 +1,138 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scenes/hud.gd" id="1_hud"]
+
+[node name="Hud" type="CanvasLayer"]
+script = ExtResource("1_hud")
+
+[node name="Root" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="ScoreLabel" type="Label" parent="Root"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 56.0
+offset_top = 48.0
+offset_right = 556.0
+offset_bottom = 168.0
+mouse_filter = 2
+theme_override_colors/font_outline_color = Color(0.1, 0.11, 0.12, 1)
+theme_override_constants/outline_size = 16
+theme_override_font_sizes/font_size = 96
+text = "0"
+
+[node name="BestLabel" type="Label" parent="Root"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -556.0
+offset_top = 64.0
+offset_right = -56.0
+offset_bottom = 144.0
+grow_horizontal = 0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.8, 0.82, 0.84, 1)
+theme_override_colors/font_outline_color = Color(0.1, 0.11, 0.12, 1)
+theme_override_constants/outline_size = 12
+theme_override_font_sizes/font_size = 52
+text = "Best 0"
+horizontal_alignment = 2
+
+[node name="StartHint" type="Label" parent="Root"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -260.0
+offset_bottom = -160.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_colors/font_outline_color = Color(0.1, 0.11, 0.12, 1)
+theme_override_constants/outline_size = 12
+theme_override_font_sizes/font_size = 52
+text = "Tap a leaf inside the ring"
+horizontal_alignment = 1
+
+[node name="GameOver" type="Control" parent="Root"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Dim" type="ColorRect" parent="Root/GameOver"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.05, 0.06, 0.07, 0.6)
+
+[node name="Box" type="VBoxContainer" parent="Root/GameOver"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -500.0
+offset_top = -260.0
+offset_right = 500.0
+offset_bottom = 260.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 28
+alignment = 1
+
+[node name="CauseLabel" type="Label" parent="Root/GameOver/Box"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 56
+text = "Your radius ran out"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="FinalScoreLabel" type="Label" parent="Root/GameOver/Box"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 160
+text = "0"
+horizontal_alignment = 1
+
+[node name="NewBestLabel" type="Label" parent="Root/GameOver/Box"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.55, 0.86, 0.6, 1)
+theme_override_font_sizes/font_size = 52
+horizontal_alignment = 1
+
+[node name="RestartHint" type="Label" parent="Root/GameOver/Box"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.8, 0.82, 0.84, 1)
+theme_override_font_sizes/font_size = 48
+text = "Tap to play again"
+horizontal_alignment = 1

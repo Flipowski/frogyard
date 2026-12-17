@@ -4,3 +4,6 @@
 
 # Exports
 build/
+
+# Godot MCP runtime artifacts
+.mcp/
